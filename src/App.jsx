@@ -173,16 +173,6 @@ function OverviewPanel() {
 
       <div className="charts">
         <div className="chart-card">
-          <h3>Recommended Action Plan</h3>
-          <div className="action-plan">
-            <div className="phase"><div className="phase-title">Phase 1 · Month 1</div><div className="phase-desc">Launch 21 Quick Win optimizations + 4 highest volume location pages</div></div>
-            <div className="phase"><div className="phase-title">Phase 2 · Month 2–3</div><div className="phase-desc">Build remaining 43 landing pages across all service + location combos</div></div>
-            <div className="phase"><div className="phase-title">Phase 3 · Month 2–4</div><div className="phase-desc">Create 81 blog posts — 2–3 per week, prioritizing high search volume topics</div></div>
-            <div className="phase"><div className="phase-title">Phase 4 · Ongoing</div><div className="phase-desc">Develop FAQ clusters and update content quarterly based on performance</div></div>
-          </div>
-        </div>
-
-        <div className="chart-card">
           <h3>Estimated Opportunity</h3>
           <div style={{display:'flex',flexDirection:'column',gap:14,marginTop:8}}>
             {[
@@ -309,6 +299,7 @@ const renderIntent = v => v ? <Badge type={`intent-${v.toLowerCase()}`}>{v}</Bad
 const renderKD = v => <KDBar value={v} />
 const renderVol = v => v?.toLocaleString()
 const renderCPC = v => v ? `$${v}` : '—'
+const renderCTA = () => <button className="cta-btn" onClick={e => e.stopPropagation()}>Make Page Live</button>
 
 const quickWinCols = [
   { key: 'Keyword', label: 'Keyword' },
@@ -318,6 +309,7 @@ const quickWinCols = [
   { key: 'CPC ($)', label: 'CPC', render: renderCPC },
   { key: 'Intent', label: 'Intent', render: renderIntent },
   { key: 'Priority', label: 'Priority', render: renderPriority },
+  { key: '_cta', label: '', render: renderCTA },
 ]
 const quickWinExpand = [
   { key: 'Current URL', label: 'Current URL' },
@@ -333,6 +325,7 @@ const landingCols = [
   { key: 'Page Type', label: 'Type' },
   { key: 'Priority', label: 'Priority', render: renderPriority },
   { key: 'Est. Monthly Traffic', label: 'Est. Traffic', render: renderVol },
+  { key: '_cta', label: '', render: renderCTA },
 ]
 const landingExpand = [
   { key: 'Suggested URL Slug', label: 'URL Slug' },
@@ -347,6 +340,7 @@ const blogCols = [
   { key: 'Content Type', label: 'Type' },
   { key: 'Target Word Count', label: 'Words', render: renderVol },
   { key: 'Priority', label: 'Priority', render: renderPriority },
+  { key: '_cta', label: '', render: renderCTA },
 ]
 const blogExpand = [
   { key: 'Blog Title Suggestion', label: 'Title Suggestion' },
@@ -359,6 +353,7 @@ const faqCols = [
   { key: 'Keyword Difficulty', label: 'KD', render: renderKD },
   { key: 'FAQ Page Cluster', label: 'Cluster' },
   { key: 'Priority', label: 'Priority', render: renderPriority },
+  { key: '_cta', label: '', render: renderCTA },
 ]
 const faqExpand = [
   { key: 'Answer Summary', label: 'Answer Summary' },
@@ -372,6 +367,7 @@ const compCols = [
   { key: 'Competitor', label: 'Competitor' },
   { key: 'Your Current Position', label: 'Your Position' },
   { key: 'Priority', label: 'Priority', render: renderPriority },
+  { key: '_cta', label: '', render: renderCTA },
 ]
 const compExpand = [
   { key: 'Gap Opportunity', label: 'Opportunity' },
