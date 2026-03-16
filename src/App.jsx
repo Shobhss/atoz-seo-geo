@@ -105,7 +105,7 @@ function SortableTable({ columns, data: rows, expandable, expandContent }) {
 // ─── Tab Panels ─────────────────────────────────
 function OverviewPanel() {
   const qw = data['Quick Wins'], lp = data['Landing Pages'], bc = data['Blog Content'], fq = data['FAQ Pages'], cg = data['Competitor Gap']
-  const totalKw = qw.length + lp.length + bc.length + fq.length + cg.length
+  const totalKw = lp.length + bc.length + fq.length + qw.length + cg.length
   const totalVol = [...qw, ...lp, ...bc, ...fq, ...cg].reduce((s, r) => s + (r['Search Volume'] || 0), 0)
   const highP = [...qw, ...lp, ...bc, ...fq, ...cg].filter(r => r.Priority === 'High').length
   const avgKD = Math.round([...qw, ...lp, ...bc, ...fq, ...cg].reduce((s, r) => s + (r['Keyword Difficulty'] || 0), 0) / totalKw)
@@ -246,7 +246,6 @@ function DataPanel({ sheetKey, columns, expandFields }) {
           </button>
         ))}
         <span className="result-count">{filtered.length} / {rows.length}</span>
-        <button className="export-btn" onClick={() => exportCSV(csvHeaders, filtered, `${sheetKey}.csv`)}>Export CSV</button>
       </div>
 
       <SortableTable
@@ -381,23 +380,22 @@ const compExpand = [
 
 // ─── App ────────────────────────────────────────
 const TABS = [
-  { id: 'overview', label: 'Dashboard' },
-  { id: 'quickwins', label: 'Quick Wins' },
   { id: 'landing', label: 'Landing Pages' },
   { id: 'blog', label: 'Blog Content' },
   { id: 'faq', label: 'FAQ Pages' },
+  { id: 'quickwins', label: 'Quick Wins' },
   { id: 'competitor', label: 'Competitor Gap' },
   { id: 'calendar', label: 'Content Calendar' },
+  { id: 'overview', label: 'Dashboard' },
 ]
 
 export default function App() {
-  const [tab, setTab] = useState('overview')
+  const [tab, setTab] = useState('landing')
 
   return (
     <div className="app">
       <header className="header">
-        <h1><span>A to Z</span> Insurance — SEO Keyword Dashboard</h1>
-        <span className="date">Generated March 16, 2026</span>
+        <h1><span>A to Z</span> Insurance — SEO + GEO Keyword & Pages to go live</h1>
       </header>
 
       <nav className="tabs">
